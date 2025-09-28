@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Pokédex</title>
+  <!-- Fuente bonita -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <div class="pokedex">
+    <header class="pokedex__header">
+      <h1 class="pokedex__title">Mini Pokédex</h1>
+      <form class="pokedex__searchbar" id="searchForm" autocomplete="off">
+        <input class="pokedex__search" id="searchInput" type="text" placeholder="Buscar por nombre o ID (ej. pikachu, 25)" aria-label="Buscar Pokémon" />
+        <button class="pokedex__btn pokedex__btn--primary" type="submit">Buscar</button>
+        <button class="pokedex__btn pokedex__btn--ghost" id="loadFirst20" type="button">Cargar 20 iniciales</button>
+        <button class="pokedex__btn pokedex__btn--outline" id="clearResults" type="button" aria-label="Limpiar resultados">Limpiar</button>
+      </form>
+      <div class="mode-note" id="modeNote">Cargando...</div>
+    </header>
+
+    <main class="pokedex__main">
+      <section class="section" aria-labelledby="resultsTitle">
+        <h2 class="section__title" id="resultsTitle">Resultados</h2>
+        <div class="grid" id="resultGrid"></div>
+        <p class="section__empty" id="resultEmpty" hidden>No hay resultados todavía. Usa la búsqueda o carga los 20 iniciales.</p>
+      </section>
+
+      <section class="section" aria-labelledby="favoritesTitle">
+        <h2 class="section__title" id="favoritesTitle">Mis Favoritos</h2>
+        <div class="grid" id="favGrid"></div>
+        <p class="section__empty" id="favEmpty">Aún no has agregado favoritos. Toca ☆ en una tarjeta para guardarlo.</p>
+      </section>
+    </main>
+
+    <footer class="pokedex__footer">
+      <small>Datos de <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>. Proyecto académico.</small>
+    </footer>
+  </div>
+
+  <!-- Lógica -->
+  <script defer src="app.js?v=4"></script>
+</body>
+</html>
